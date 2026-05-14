@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 const initialFriends = [
   {
     id: 118836,
@@ -20,8 +22,24 @@ const initialFriends = [
 ];
 
 export default function App() {
+  const [theme, setTheme] = useState("light");
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  function toggleTheme() {
+    setTheme((current) => (current === "light" ? "dark" : "light"));
+  }
+
   return (
     <div className="app">
+      <div className="theme-header">
+        <h1>Eat & Split</h1>
+        <button className="button theme-toggle" onClick={toggleTheme}>
+          {theme === "light" ? "Dark Mode 🌙" : "Light Mode ☀️"}
+        </button>
+      </div>
       <div className="sidebar">
         <FriendList />
         <FormAddFriend />
